@@ -287,7 +287,7 @@ implementations that informed the format code; none is vendored.
 
 ## Related Projects
 
-- [go-apfs-v2](https://github.com/deploymenttheory/go-apfs-v2) — Pure Go toolkit for reading, creating, and repacking Apple disk images with APFS and HFS+ support.
+- [go-apfs-v3](https://github.com/deploymenttheory/go-apfs-v3) — Go library for Apple filesystems, disk images and AppleDouble metadata.
 - [go-macos-codesign](https://github.com/deploymenttheory/go-macos-codesign) — Pure Go library and CLI for signing, inspecting, and verifying supported Mach-O binaries, macOS app bundles, and DMGs.
 
 ## Acknowledgements
@@ -298,6 +298,6 @@ bomutils, Gregory Szorc's apple-platform-rs, SAS's relic, libarchive, and
 Greg Neagle's munki-pkg. See [`NOTICE`](NOTICE).
 
 AppleDouble byte encoding and decoding are shared with
-[`go-apfs-v2/pkg/appledouble`](https://github.com/deploymenttheory/go-apfs-v2/tree/main/pkg/appledouble).
+[`go-apfs-v3/appledouble`](https://github.com/deploymenttheory/go-apfs-v3/tree/v0.2.0/appledouble).
 The existing `pkg/appledouble` import path remains a compatibility wrapper.
-See [the migration and release gate](docs/appledouble-migration.md).
+See [the APFS v3 migration notes](docs/appledouble-migration.md).

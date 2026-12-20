@@ -1,52 +1,36 @@
-# Shared AppleDouble codec
+# AppleDouble with APFS v3
 
-AppleDouble byte encoding and decoding belong to
-`github.com/deploymenttheory/go-apfs-v2/pkg/appledouble`. Filesystem operations,
-native attributes and portable carriers belong to the APFS SDK's `pkg/hostdata`
-and its focused subpackages. Package archive construction and extraction remain
-in this repository.
+Package builds and extraction use the [APFS v3 AppleDouble codec](https://github.com/deploymenttheory/go-apfs-v3/tree/v0.2.0/appledouble)
+from the published v0.2.0 module. The codec reads sections of a caller-owned
+source. The package adapter copies decoded values before returning so callers
+can reuse the archive buffer. Encoding supplies readers over the existing
+values and writes the sidecar with the same stable attribute order as pkgbuild.
 
-`pkg/appledouble` retains its public import path, type aliases, constants,
-sentinels and forwarding functions. The aliased `File` methods run the shared
-implementation. There is no local copy of the codec to drift from APFS.
-Package integration tests and native pkgbuild fixture comparisons run here;
-core codec safety, coverage and native filesystem qualification run in APFS.
+## Upgrading callers
 
-## Published dependency and qualification
+Continue to import `github.com/deploymenttheory/go-macos-pkg/pkg/appledouble`
+for package archives. The fields of `File` and `Attr`, the `Encode`, `Empty`
+and `Xattrs` methods, and the sidecar helpers remain available.
 
-The module pins published APFS **v0.15.0**, without a local `replace` or workspace.
-APFS PR182 completed the agreed codec, metadata transport, resource-fork and
-lifecycle qualification. PR183 separated `hostdata` concerns and passed the same
-strict Linux, macOS and Windows gates before release. The existing package
-wrapper imports only `pkg/appledouble`, so the `hostdata` rename requires no
-wrapper API change.
+- `File` and `Attr` are now package types. Code that used the old APFS v2
+  aliases interchangeably must convert its data explicitly. The inherited
+  v2 filesystem methods `ACLUpdate` and `QuarantineUpdates` are no longer
+  available. Keep filesystem policy in the host application.
+- Check errors with `errors.Is` against this package's `ErrNotAppleDouble`
+  and `ErrTooLarge`. These errors no longer share identity with v2.
+- V3 rejects overlapping attribute values and unsupported layouts. The adapter
+  also enforces package limits of 127 UTF-8 bytes per attribute name and
+  exactly 32 bytes for FinderInfo. As before, the package representation
+  omits the debug tag and attribute flags.
 
-APFS PR184 removes purego and retains native functionality through the approved
-finite typed Darwin wrapper extension. It passed all 64 applicable checks, with
-98.8% wrapper coverage. The published module's dependency requirements also
-advance xz to v0.5.17. Package construction/extraction still uses the shared codec;
-no new wrapper or platform fallback is introduced here.
+## Verification
 
-The upstream qualification includes greater-than-95% per-file coverage gates,
-37 fuzz targets, native source/Clang evidence, authorization and sandbox cases,
-and independent macOS readback of Linux/Windows images and large resource forks.
-Its measured native-version/context boundaries and format/resource constraints
-still apply; the release does not establish equivalence for unseen macOS cases.
-See the upstream [completion matrix](https://github.com/deploymenttheory/go-apfs-v2/blob/v0.15.0/docs/appledouble-completion-matrix.md)
-and [package ownership guide](https://github.com/deploymenttheory/go-apfs-v2/blob/v0.15.0/docs/hostdata-packages.md).
-
-## Downstream release gate
-
-PR72 now adopts the qualified published version. Keep it draft while its final
-revision runs the existing Linux/macOS/Windows tests, native package acceptance,
-builds and lint. The maintainer merges it after validation. Further package
-integration changes belong on that same PR.
-
-Passing upstream tests does not replace downstream validation. The package
-wrapper's aliases, sentinel identities and forwarding calls, committed native
-AppleDouble fixtures, package build/extract round trips and independent
-pkgbuild/pkgutil/lsbom comparisons remain required here. Once those downstream
-checks pass, notify the maintainer and resume codesign against the published SDK.
+Run `go test ./pkg/appledouble ./pkg/flatpkg` for codec interoperability,
+native sidecar fixtures and package round trips. On macOS, run
+`go test -count=1 ./acceptance/` for comparisons with Apple's package tools.
+For byte comparisons between revisions, use the same source tree, source date
+epoch and generator version. Build both CLIs with `-buildvcs=false` to keep
+the working tree status out of PackageInfo.
 
 ## macOS 27 producer defaults
 

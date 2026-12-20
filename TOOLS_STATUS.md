@@ -161,5 +161,5 @@ CDHash of its main executable's Mach-O code signature (read without
 codesign, one per architecture for a universal binary) and written to
 `Contents/CodeResources`; verified end to end against a stapled application.
 UDIF disk images, which `stapler` also handles, are not done here: a disk
-image is `go-apfs-v2`'s domain and needs a notarized image to work out where
+image is `go-apfs-v3`'s domain and needs a notarized image to work out where
 the ticket goes. See issue #30.
