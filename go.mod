@@ -1,9 +1,9 @@
 module github.com/deploymenttheory/go-macos-pkg
 
-go 1.27.1
+go 1.27.5
 
 require (
-	github.com/deploymenttheory/go-apfs-v2 v0.15.0
+	github.com/deploymenttheory/go-apfs-v3 v0.2.0
 	github.com/deploymenttheory/go-sdk-appleservices v0.10.0
 	github.com/go-compressions/lzfse v0.5.0
 	github.com/mikelolasagasti/xz v1.0.1

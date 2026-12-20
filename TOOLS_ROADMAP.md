@@ -32,7 +32,7 @@ what is planned or under consideration, roughly in priority order.
 - **`stapler` parity**: `.app` bundles and `.dmg` images. The bundle design
   is worked out and proven; what it needs is a reader for Mach-O code
   signatures, to compute the CDHash the ticket is keyed on. Disk images
-  come from `deploymenttheory/go-apfs-v2` rather than a second
+  come from `deploymenttheory/go-apfs-v3` rather than a second
   implementation here. See issue #30.
 - **Move the notarization workflow into the SDK**. `pkg/notary` has no
   dependency on anything else here, and an SDK that stops before the upload
