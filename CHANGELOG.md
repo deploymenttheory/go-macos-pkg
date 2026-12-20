@@ -7,6 +7,13 @@
   The migration uses an immutable APFS commit pending codec qualification and
   release; filesystem transport and codesign work remain separately gated.
 
+## [0.8.0](https://github.com/deploymenttheory/go-macos-pkg/compare/v0.7.3...v0.8.0) (2026-12-20)
+
+
+### Features
+
+* **appledouble:** migrate package metadata to go-apfs-v3 ([#88](https://github.com/deploymenttheory/go-macos-pkg/issues/88)) ([a55959b](https://github.com/deploymenttheory/go-macos-pkg/commit/a55959b3bad8f375b5ff441599f41f2872f23733))
+
 ## [0.7.3](https://github.com/deploymenttheory/go-macos-pkg/compare/v0.7.2...v0.7.3) (2026-10-03)
 
 
